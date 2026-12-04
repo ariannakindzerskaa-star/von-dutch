@@ -228,6 +228,188 @@
         </div>
       </div>
     </section>
+
+  <section class="faq-section py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h2 class="section-heading mb-3">НАЙЧАСТІШІ<br>ПИТАННЯ</h2>
+            <button class="btn-lime-pill" onclick="openQuestionModal()">Задати своє</button>
+          </div>
+          <div class="col-md-8">
+            <div class="accordion brat-accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                    Як швидко відбувається доставка замовлення?
+                  </button>
+                </h2>
+                <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Відправка здійснюється Новою Поштою протягом 1–2 робочих днів по всій Україні.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                    Чи можна повернути або обміняти товар?
+                  </button>
+                </h2>
+                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Так, обмін та повернення можливі протягом 14 днів за умови збереження бірок та товарного вигляду.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                    Як використати подарунковий сертифікат?
+                  </button>
+                </h2>
+                <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Після оформлення сертифіката менеджер надішле унікальний промокод, який можна ввести при замовленні.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="collection-detail-view" class="container my-5 d-none">
+    <button class="btn-black-rect mb-4" onclick="showMainView()">← Назад на головну</button>
+    <div class="collection-detail-header p-4 mb-4">
+      <h2 id="detail-col-title" class="collection-title"></h2>
+      <p id="detail-col-desc" class="fs-5 mb-0"></p>
+    </div>
+    <h4 class="fw-bold mb-3">Речі з цієї колекції (додавай у кошик):</h4>
+    <div id="detail-col-products" class="products-flex"></div>
+  </section>
+
+  <footer class="site-footer py-4">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-4">
+          <ul class="list-unstyled m-0 fw-semibold">
+            <li><a href="#collections" class="footer-link" onclick="showMainView()">Нові колекції</a></li>
+            <li><a href="#catalog-section" class="footer-link" onclick="showMainView()">Одяг</a></li>
+            <li><a href="#about" class="footer-link" onclick="showMainView()">Про нас</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <p class="m-1 fw-bold">🕒 10:00 - 20:00 (Щодня)</p>
+          <p class="m-1 fw-bold">📞 +38 (099) 123-45-67</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <span class="brand-badge bg-dark text-white">VON DUTCH © 2026</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content brat-modal">
+        <div class="modal-header brat-modal-header">
+          <h5 class="modal-title fw-bold">Твій кошик 🛒</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cart-items" class="mb-3"></div>
+          <h4 class="text-end fw-bold">Загалом: <span id="cart-total">0</span> UAH</h4>
+          <hr>
+          <form id="order-form">
+            <h6 class="fw-bold text-uppercase mb-3">Оформлення замовлення</h6>
+            <div class="mb-2">
+              <input type="text" class="form-control brat-input" id="order-name" placeholder="ПІБ отримувача" required>
+            </div>
+            <div class="mb-2">
+              <input type="tel" class="form-control brat-input" id="order-phone" placeholder="Номер телефону" required>
+            </div>
+            <div class="mb-3">
+              <input type="text" class="form-control brat-input" id="order-address" placeholder="Місто та відділення Нової Пошти" required>
+            </div>
+            <button type="submit" class="btn-black-rect w-100">Підтвердити замовлення</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="preorderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content brat-modal">
+        <div class="modal-header brat-modal-header">
+          <h5 class="modal-title fw-bold">Передзамовлення колекції</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fw-semibold">Обрана колекція: <span id="preorder-collection-name" class="badge bg-dark"></span></p>
+          <form id="preorder-form">
+            <div class="mb-3">
+              <label class="form-label fw-bold">ПІБ</label>
+              <input type="text" class="form-control brat-input" id="pre-name" placeholder="Введіть ваше ПІБ" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Місто</label>
+              <input type="text" class="form-control brat-input" id="pre-city" placeholder="Наприклад: Київ" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Відділення пошти</label>
+              <input type="text" class="form-control brat-input" id="pre-branch" placeholder="Відділення №..." required>
+            </div>
+            <button type="submit" class="btn-lime-pill w-100 py-2">Оформити передзамовлення</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="statusModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content brat-modal text-center p-3">
+        <div class="modal-header border-0 justify-content-end pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="status-badge mx-auto mb-3">VON DUTCH</div>
+          <h4 id="status-modal-title" class="fw-bold mb-3"></h4>
+          <p id="status-modal-text" class="fs-5 mb-4"></p>
+          <button type="button" class="btn-black-rect px-5" data-bs-dismiss="modal">Чудово!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="questionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content brat-modal">
+        <div class="modal-header brat-modal-header">
+          <h5 class="modal-title fw-bold">Задати питання</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="question-form">
+            <div class="mb-3">
+              <input type="text" class="form-control brat-input" placeholder="Ваше ім'я" required>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control brat-input" rows="3" placeholder="Напишіть ваше запитання..." required></textarea>
+            </div>
+            <button type="submit" class="btn-black-rect w-100">Надіслати</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+  
+  
+
+  
   
   
 
