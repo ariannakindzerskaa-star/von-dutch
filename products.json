@@ -7,3 +7,67 @@
     "image": "353ce09a274226881c973985d0d1b8ad.jpg",
     "desc": "Лімітована колаборація з металевим замком та фірмовою підошвою."
   },
+{
+    "id": 2,
+    "title": "Футболка Guess x Von Dutch Oversize",
+    "price": 2900,
+    "category": "Топи",
+    "collection": "converse",
+    "image": "СЮДИ_НАЗВУ_ФОТО_ФУТБОЛКИ.jpg",
+    "desc": "Культовий принт у стилі кліпу Guess з вінтажним кроєм."
+  },
+  {
+    "id": 3,
+    "title": "Неоновий сет Acid Rave (Топ + Спідниця)",
+    "price": 3400,
+    "category": "Спідниці",
+    "collection": "neon",
+    "image": "СЮДИ_НАЗВУ_ФОТО_НЕОНОВОГО_СЕТУ.jpg",
+    "desc": "Кислотно-лаймова сітка та рожева мініспідниця для вечірок Y2K."
+  },
+  {
+    "id": 4,
+    "title": "Топ Neon Fishnet Longsleeve",
+    "price": 1750,
+    "category": "Топи",
+    "collection": "neon",
+    "image": "СЮДИ_НАЗВУ_ФОТО_НЕОНОВОГО_ТОПУ.jpg",
+    "desc": "Яскравий вкорочений топ-сітка у клубному стилі 2000-х."
+  },
+  {
+    "id": 5,
+    "title": "Майка Girls Print Y2K White",
+    "price": 1650,
+    "category": "Топи",
+    "collection": "midnight",
+    "image": "СЮДИ_НАЗВУ_ФОТО_БІЛОЇ_МАЙКИ.jpg",
+    "desc": "Біла приталена майка з ретро-принтом для гранж-образів."
+  },
+  {
+    "id": 6,
+    "title": "Мініспідниця Midnight Grunge Belt",
+    "price": 2650,
+    "category": "Спідниці",
+    "collection": "midnight",
+    "image": "СЮДИ_НАЗВУ_ФОТО_МІНІСПІДНИЦІ.jpg",
+    "desc": "Чорна мініспідниця з поясом у стилі темної романтики."
+  },
+  {
+    "id": 7,
+    "title": "Кардиган Lace-Up Sleeve Black",
+    "price": 3100,
+    "category": "Верхній одяг",
+    "collection": "midnight",
+    "image": "СЮДИ_НАЗВУ_ФОТО_КАРДИГАНА.jpg",
+    "desc": "В'язаний кардиган зі шнурівкою на рукавах та хутряними манжетами."
+  },
+  {
+    "id": 8,
+    "title": "Кепка Trucker Lime Flame",
+    "price": 1950,
+    "category": "Аксесуари",
+    "collection": "converse",
+    "image": "СЮДИ_НАЗВУ_ФОТО_КЕПКИ.jpg",
+    "desc": "Культова сітчаста кепка Von Dutch з вишивкою."
+  }
+]
