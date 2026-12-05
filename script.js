@@ -140,6 +140,33 @@ function updateCartUI() {
     .join('');
 }
 
+const orderForm = document.getElementById('order-form');
+if (orderForm) {
+  orderForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (cart.length === 0) {
+      alert('Спочатку додайте товари до кошика!');
+      return;
+    }
+
+    const name = document.getElementById('order-name')?.value || 'Клієнте';
+    cart = [];
+    saveJsonCookie('vonDutchCart', cart, 7);
+    updateCartUI();
+    e.target.reset();
+
+    const modalEl = document.getElementById('cartModal');
+    const modalInstance = modalEl ? bootstrap.Modal.getInstance(modalEl) : null;
+    if (modalInstance) modalInstance.hide();
+
+    alert(`Дякуємо, ${name}! Ваше замовлення оформлено.`);
+  });
+}
+
+loadProducts();
+updateCartUI();
+
+
 
 
 
