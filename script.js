@@ -1,5 +1,5 @@
 let products = [];
-let cart = getJsonCookie('vonDutchCart');
+let cart = getJsonCookie('vonDutchCart') || [];
 
 function saveJsonCookie(name, value, days = 7) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
@@ -19,15 +19,15 @@ function getJsonCookie(name) {
         return null;
       }
     }
-  } 
+  }
   return null;
 }
 
 async function loadProducts() {
-  try{
-    const responce = await fetch('store_db.json');
+  try {
+    const response = await fetch('store_db.json');
     if (!response.ok) {
-      throw new Error('HTTP статус: ${response.status}`);
+      throw new Error(`HTTP статус: ${response.status}`);
     }
     products = await response.json();
     renderProducts(products, 'products-container');
@@ -70,10 +70,10 @@ function renderProducts(productsList, containerId = 'products-container') {
 }
 
 function addToCart(productId) {
-  const product  = products.find(item =>item.id ===productId);
+  const product = products.find(item => item.id === productId);
   if (!product) return;
 
-  const existingItem = cart.find(item =>item.id ===productId);
+  const existingItem = cart.find(item => item.id === productId);
 
   if (existingItem) {
     existingItem.quantity += 1;
@@ -84,8 +84,9 @@ function addToCart(productId) {
       price: product.price,
       image: product.image,
       quantity: 1
-    })
+    });
   }
+
   saveJsonCookie('vonDutchCart', cart, 7);
   updateCartUI();
 }
@@ -105,19 +106,19 @@ function changeQuantity(productId, delta) {
 
 function updateCartUI() {
   const countEl = document.getElementById('cart-count');
-  const countEl = document.getElementById('cart-items');
-  const countEl = document.getElementById('cart-total');
+  const itemsEl = document.getElementById('cart-items');
+  const totalEl = document.getElementById('cart-total');
 
   const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   if (countEl) countEl.textContent = totalCount;
-  if (countEl) countEl.textContent = totalSum;
+  if (totalEl) totalEl.textContent = totalSum;
 
   if (!itemsEl) return;
 
-  if (cart.lenght === 0) {
-    itemsEl.innerHTML = '<p class="text-muted">Ваш кошик поки порожній,треба це виправляти!</p>';
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<p class="text-muted">Ваш кошик поки порожній, треба це виправляти!</p>';
     return;
   }
 
@@ -126,8 +127,8 @@ function updateCartUI() {
       item => `
       <div class="d-flex justify-content-between align-items-center border-bottom border-dark py-2">
         <div>
-        <strong>${item.title}</strong><br>
-        <small>${item.price} UAH × ${item.quantity} шт.</small>
+          <strong>${item.title}</strong><br>
+          <small>${item.price} UAH × ${item.quantity} шт.</small>
         </div>
         <div class="d-flex align-items-center gap-2">
           <button class="btn-filter px-2 py-0" onclick="changeQuantity(${item.id}, -1)">-</button>
@@ -165,22 +166,6 @@ if (orderForm) {
 
 loadProducts();
 updateCartUI();
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
 
 
 
