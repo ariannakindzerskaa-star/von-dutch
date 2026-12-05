@@ -167,7 +167,6 @@ body {
   background: linear-gradient(90deg, transparent 40%, var(--lime-main) 40%);
 }
 
-/* Гранж-плями як у Figma */
 .grunge-splatter {
   position: absolute;
   width: 65px;
