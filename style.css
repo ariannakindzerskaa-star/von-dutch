@@ -184,6 +184,253 @@ body {
 .splatter-cert { top: -18px; left: -18px; }
 .splatter-cert-right { top: -18px; right: -18px; }
 
+.collection-card {
+  background-color: var(--lime-soft);
+  border: 2px solid var(--black);
+  padding: 28px;
+  transition: transform 0.3s ease;
+}
+
+.collection-card:hover {
+  transform: translateY(-4px);
+}
+
+.collection-title {
+  font-weight: 800;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.collection-img {
+  width: 100%;
+  max-width: 280px;
+  height: 240px;
+  object-fit: cover;
+  border: 2px solid var(--black);
+}
+
+.products-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.product-card {
+  width: 100%;
+  background: var(--white);
+  border: 2px solid var(--black);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 6px 6px 0px var(--lime-main);
+}
+
+.product-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border: 1.5px solid var(--black);
+}
+
+.btn-filter {
+  background: var(--white);
+  border: 2px solid var(--black);
+  padding: 6px 16px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: 0.2s;
+}
+
+.btn-filter.active,
+.btn-filter:hover {
+  background: var(--lime-main);
+}
+
+.certificates-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.cert-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 280px;
+}
+
+.cert-box {
+  width: 100%;
+  height: 270px;
+  border: 2px solid var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.cert-lime { background-color: var(--lime-main); }
+.cert-mint { background-color: var(--lime-soft); }
+
+.cert-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cert-custom-text {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.app-banner {
+  background-color: var(--lime-soft);
+  border-top: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+}
+
+.app-logo-box {
+  width: 200px;
+  height: 200px;
+  background-color: var(--lime-main);
+  border: 3px solid var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.about-photo {
+  width: 100%;
+  max-width: 340px;
+  border: 3px solid var(--black);
+  box-shadow: 10px 10px 0px var(--lime-main);
+}
+
+.faq-section {
+  border-top: 12px solid var(--lime-main);
+}
+
+.brat-accordion .accordion-item {
+  border: none;
+  border-bottom: 2px solid var(--black);
+  border-radius: 0;
+}
+
+.brat-accordion .accordion-button {
+  font-weight: 700;
+  background: transparent;
+  color: var(--black);
+  box-shadow: none;
+}
+
+.brat-accordion .accordion-button:not(.collapsed) {
+  background-color: var(--lime-soft);
+}
+
+.collection-detail-header {
+  background-color: var(--lime-soft);
+  border: 2px solid var(--black);
+}
+
+.brat-modal {
+  border: 3px solid var(--black);
+  border-radius: 0;
+  box-shadow: 10px 10px 0px var(--lime-main);
+}
+
+.brat-modal-header {
+  background-color: var(--lime-main);
+  border-bottom: 2px solid var(--black);
+  border-radius: 0;
+}
+
+.brat-input {
+  border: 2px solid var(--black);
+  border-radius: 0;
+}
+
+.brat-input:focus {
+  border-color: var(--black);
+  box-shadow: 4px 4px 0px var(--lime-main);
+}
+
+.status-badge {
+  display: inline-block;
+  background: var(--lime-main);
+  border: 2px solid var(--black);
+  font-family: 'Silkscreen', cursive;
+  padding: 6px 18px;
+  font-weight: 700;
+}
+
+.site-footer {
+  background-color: var(--lime-main);
+  border-top: 2px solid var(--black);
+}
+
+.footer-link {
+  color: var(--black);
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 576px) {
+  .product-card {
+    width: calc(50% - 10px);
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .product-card {
+    width: calc(33.333% - 14px);
+  }
+
+  .cert-low { margin-bottom: 0; }
+  .cert-mid { margin-bottom: 45px; }
+  .cert-high { margin-bottom: 90px; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
