@@ -69,6 +69,84 @@ function renderProducts(productsList, containerId = 'products-container') {
   });
 }
 
+function addToCart(productId) {
+  const product  = products.find(item =>item.id ===productId);
+  if (!product) return;
+
+  const existingItem = cart.find(item =>item.id ===productId);
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      image: product.image,
+      quantity: 1
+    })
+  }
+  saveJsonCookie('vonDutchCart', cart, 7);
+  updateCartUI();
+}
+
+function changeQuantity(productId, delta) {
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+
+  item.quantity += delta;
+  if (item.quantity <= 0) {
+    cart = cart.filter(i => i.id !== productId);
+  }
+
+  saveJsonCookie('vonDutchCart', cart, 7);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const countEl = document.getElementById('cart-count');
+  const countEl = document.getElementById('cart-items');
+  const countEl = document.getElementById('cart-total');
+
+  const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  if (countEl) countEl.textContent = totalCount;
+  if (countEl) countEl.textContent = totalSum;
+
+  if (!itemsEl) return;
+
+  if (cart.lenght === 0) {
+    itemsEl.innerHTML = '<p class="text-muted">Ваш кошик поки порожній,треба це виправляти!</p>';
+    return;
+  }
+
+  itemsEl.innerHTML = cart
+    .map(
+      item => `
+      <div class="d-flex justify-content-between align-items-center border-bottom border-dark py-2">
+        <div>
+        <strong>${item.title}</strong><br>
+        <small>${item.price} UAH × ${item.quantity} шт.</small>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-filter px-2 py-0" onclick="changeQuantity(${item.id}, -1)">-</button>
+          <span class="fw-bold">${item.quantity}</span>
+          <button class="btn-filter px-2 py-0" onclick="changeQuantity(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      `
+    )
+    .join('');
+}
+
+
+
+
+
+
+
+
 
 
   
