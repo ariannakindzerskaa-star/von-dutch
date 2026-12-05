@@ -142,6 +142,49 @@ body {
   padding: 1px 6px;
 }
 
+.hero-title {
+  font-weight: 800;
+  font-size: 2rem;
+}
+
+.hero-photo {
+  border: 3px solid var(--black);
+  max-height: 380px;
+  object-fit: cover;
+}
+
+.lime-vertical-bar {
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 14px;
+  height: 100%;
+  background-color: var(--lime-main);
+}
+
+.lime-bottom-line {
+  height: 16px;
+  background: linear-gradient(90deg, transparent 40%, var(--lime-main) 40%);
+}
+
+/* Гранж-плями як у Figma */
+.grunge-splatter {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  background: radial-gradient(circle, var(--lime-main) 45%, transparent 72%);
+  border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+  filter: contrast(180%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.splatter-tl { top: -20px; left: -20px; }
+.splatter-tr { top: -20px; right: -20px; }
+.splatter-hero { bottom: -15px; right: 10%; width: 90px; height: 90px; }
+.splatter-cert { top: -18px; left: -18px; }
+.splatter-cert-right { top: -18px; right: -18px; }
+
 
 
 
